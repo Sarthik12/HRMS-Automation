@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/cron/*.js": {
+      "maxDuration": 60,
+      "memory": 512
+    },
+    "api/slack/*.js": {
+      "maxDuration": 10,
+      "memory": 256
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/email-ingest",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/qualified-notifier",
+      "schedule": "*/30 * * * *"
+    },
+    {
+      "path": "/api/cron/interview-email-sender",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/rejection-email-sender",
+      "schedule": "*/15 * * * *"
+    }
+  ]
+}

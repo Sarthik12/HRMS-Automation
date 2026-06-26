@@ -1,0 +1,23 @@
+{
+  "name": "hr-bot-vercel",
+  "version": "1.0.0",
+  "description": "HRMS automation pipeline (email → Frappe HRMS → Slack) running on Vercel serverless functions.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node --check api/**/*.js lib/*.js",
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@vercel/kv": "^1.0.1",
+    "imapflow": "^1.0.171",
+    "mailparser": "^3.7.1",
+    "mammoth": "^1.8.0",
+    "nodemailer": "^6.9.14",
+    "pdf-parse": "^1.1.1"
+  }
+}

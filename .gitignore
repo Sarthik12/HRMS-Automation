@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment (never commit secrets)
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Vercel
+.vercel/
+
+# Local temp / runtime artifacts
+/tmp/
+incoming-resumes/
+*.log
+
+# OS
+.DS_Store
